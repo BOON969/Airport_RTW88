@@ -15,6 +15,15 @@ static inline const char *dev_name(const struct device *dev)
     return dev ? dev->name : "(null)";
 }
 
+/* macOS has no firmware-backed device-property MAC address provider.
+ * Returning an error makes the upstream rtw88 caller generate a random MAC. */
+static inline int device_get_mac_address(struct device *dev, char *addr)
+{
+    (void)dev;
+    (void)addr;
+    return -1;
+}
+
 /* pm_runtime stubs */
 static inline void pm_runtime_enable(struct device *dev) {}
 static inline void pm_runtime_disable(struct device *dev) {}

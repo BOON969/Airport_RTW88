@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Checkout Feixiao
         uses: actions/checkout@v4
@@ -17,14 +17,14 @@ jobs:
           submodules: recursive
           path: Feixiao
 
-      - name: Clone rtw88-stable
-        run: git clone --depth 1 https://github.com/thegwchr/rtw88-stable.git
-
+      - name: Clone Linux rtw88 source
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git rtw88-stable
+          git -C rtw88-stable sparse-checkout set drivers/net/wireless/realtek/rtw88
       - name: Download firmware blobs
         run: |
           cd Feixiao/firmware
-          for fw in rtw8822b_fw.bin rtw8822c_fw.bin rtw8821c_fw.bin \
-                     rtw8821a_fw.bin rtw8812a_fw.bin rtw8814a_fw.bin; do
+          for fw in rtw8822b_fw.bin rtw8822c_fw.bin rtw8821c_fw.bin rtw8821a_fw.bin rtw8812a_fw.bin rtw8814a_fw.bin; do
             if [ ! -s "$fw" ]; then
               curl -sLO "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtw88/$fw"
             fi

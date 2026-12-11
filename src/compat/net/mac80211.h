@@ -155,6 +155,14 @@ static inline int ieee80211_is_nullfunc(__le16 fc)
 {
     return (le16_to_cpu(fc) & (0x00fc | 0x000c)) == (0x0048 | IEEE80211_FTYPE_DATA);
 }
+static inline int ieee80211_is_qos_nullfunc(__le16 fc)
+{
+    return (le16_to_cpu(fc) & (0x00fc | 0x000c)) == (0x00c8 | IEEE80211_FTYPE_DATA);
+}
+static inline int ieee80211_is_any_nullfunc(__le16 fc)
+{
+    return ieee80211_is_nullfunc(fc) || ieee80211_is_qos_nullfunc(fc);
+}
 static inline int ieee80211_is_data_qos(__le16 fc)
 {
     return ((le16_to_cpu(fc) & (0x000c | 0x0080)) == (IEEE80211_FTYPE_DATA | 0x0080));
@@ -571,6 +579,9 @@ struct ieee80211_tx_rate {
 
 #define IEEE80211_TX_MAX_RATES  4
 
+/* Flags stored in ieee80211_tx_info.control.flags. */
+#define IEEE80211_TX_CTRL_PORT_CTRL_PROTO (1U << 0)
+
 struct ieee80211_tx_info {
     u32 flags;
     u8  band;
@@ -578,6 +589,7 @@ struct ieee80211_tx_info {
     union {
         struct {
             struct ieee80211_tx_rate rates[IEEE80211_TX_MAX_RATES];
+            u32 flags;
             s8  rts_cts_rate_idx;
             u8  use_rts : 1;
             u8  use_cts_prot : 1;

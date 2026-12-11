@@ -29,6 +29,41 @@
 
 /* Pull in all compat headers in dependency order */
 #include "iokit_shim.h"
+
+/*
+ * MacKernelSDK's string.h enables fortified function-like macros such as
+ * memcpy(dest, src, len). Linux x86 string headers declare functions with
+ * those same names, so the macros rewrite the declarations and break Clang.
+ * The SDK prototypes were already included by iokit_shim.h; leave the
+ * fortify macros disabled for these Linux-driver C translation units.
+ */
+#ifdef memcpy
+#undef memcpy
+#endif
+#ifdef memmove
+#undef memmove
+#endif
+#ifdef strncpy
+#undef strncpy
+#endif
+#ifdef strncat
+#undef strncat
+#endif
+#ifdef strlcat
+#undef strlcat
+#endif
+#ifdef strlcpy
+#undef strlcpy
+#endif
+#ifdef strcpy
+#undef strcpy
+#endif
+#ifdef strcat
+#undef strcat
+#endif
+#ifdef bcopy
+#undef bcopy
+#endif
 #include "linux/types.h"
 #include "linux/device.h"
 #include "linux/bitops.h"

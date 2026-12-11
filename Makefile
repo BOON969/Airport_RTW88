@@ -389,3 +389,5 @@ DEPFILES = $(ALL_OBJS:.o=.d) $(AIRPORT_KEXT_OBJS:.o=.d) $(AIRPORT_KMOD_OBJ:.o=.d
 
 # Compiler flags and ABI macros in this file affect every object.
 $(ALL_OBJS) $(AIRPORT_ALL_OBJS): Makefile
+
+# CI obtains the Linux rtw88 source through a sparse checkout of torvalds/linux.

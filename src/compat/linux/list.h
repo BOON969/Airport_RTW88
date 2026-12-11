@@ -1,5 +1,4 @@
 /* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
-/*
  * The macOS compatibility layer in linux/types.h owns list_head and the
  * list/hlist primitives used by this standalone rtw88 build.
  *

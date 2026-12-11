@@ -61,6 +61,11 @@
 #include "linux/seq_file.h"
 #include "net/mac80211.h"
 
+/* Linux RX descriptor code uses FCS_LEN; Ethernet FCS is four bytes. */
+#ifndef FCS_LEN
+#define FCS_LEN ETH_FCS_LEN
+#endif
+
 /* ------------------------------------------------------------------ */
 /*  Missing RTW88 driver bits that mac80211.h references               */
 /* ------------------------------------------------------------------ */

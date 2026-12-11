@@ -10,7 +10,7 @@ struct udphdr {
     __be16 source;
     __be16 dest;
     __be16 len;
-    __sum16 check;
+    __be16 check;
 } __packed;
 
 static inline struct udphdr *udp_hdr(const struct sk_buff *skb)

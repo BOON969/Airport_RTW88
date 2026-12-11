@@ -1,0 +1,83 @@
+name: Build AirPort_RTW88 (macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Makefile'
+      - 'src/**'
+      - 'firmware/**'
+      - 'AirPort_RTW88.kext/**'
+      - '.github/workflows/build-airport.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-airport:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - name: Checkout source and MacKernelSDK submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: Airport_RTW88
+
+      - name: Install Linux rtw88 source dependency
+        run: git clone --depth 1 https://github.com/thegwchr/rtw88-stable.git rtw88-stable
+
+      - name: Download Realtek firmware
+        working-directory: Airport_RTW88
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p firmware
+          cd firmware
+          for fw in rtw8822b_fw.bin rtw8822c_fw.bin rtw8821c_fw.bin rtw8821a_fw.bin rtw8812a_fw.bin rtw8814a_fw.bin; do
+            if [[ ! -s "$fw" ]]; then
+              curl --fail --location --silent --show-error \
+                "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/rtw88/$fw" \
+                --output "$fw"
+            fi
+            test -s "$fw"
+          done
+          ls -lh *.bin
+
+      - name: Verify bundle metadata and toolchain
+        working-directory: Airport_RTW88
+        run: |
+          set -euo pipefail
+          plutil -lint AirPort_RTW88.kext/Contents/Info.plist
+          xcodebuild -version
+          xcrun --show-sdk-path
+          test -d ../rtw88-stable/drivers/net/wireless/realtek/rtw88
+          test -d MacKernelSDK/Headers
+
+      - name: Build native AirPort kext
+        working-directory: Airport_RTW88
+        run: |
+          set -o pipefail
+          make clean
+          make airport
+
+      - name: Verify and package build output
+        working-directory: Airport_RTW88
+        run: |
+          set -euo pipefail
+          KEXT="build/out/AirPort_RTW88.kext"
+          test -s "$KEXT/Contents/MacOS/AirPort_RTW88"
+          test -s "$KEXT/Contents/Info.plist"
+          plutil -lint "$KEXT/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$KEXT/Contents/Info.plist"
+          file "$KEXT/Contents/MacOS/AirPort_RTW88"
+          ditto -c -k --sequesterRsrc --keepParent "$KEXT" "$RUNNER_TEMP/AirPort_RTW88-${GITHUB_SHA:0:7}.zip"
+
+      - name: Upload kext artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirPort_RTW88-${{ github.sha }}
+          path: ${{ runner.temp }}/AirPort_RTW88-*.zip
+          if-no-files-found: error
+          retention-days: 14

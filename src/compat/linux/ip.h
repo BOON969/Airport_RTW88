@@ -21,7 +21,7 @@ struct iphdr {
     __be16 frag_off;
     u8 ttl;
     u8 protocol;
-    __sum16 check;
+    __be16 check;
     __be32 saddr;
     __be32 daddr;
 } __packed;

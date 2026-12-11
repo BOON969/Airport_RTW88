@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build-airport:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - name: Checkout source and MacKernelSDK submodule
@@ -25,8 +25,10 @@ jobs:
           submodules: recursive
           path: Airport_RTW88
 
-      - name: Install Linux rtw88 source dependency
-        run: git clone --depth 1 https://github.com/thegwchr/rtw88-stable.git rtw88-stable
+      - name: Clone Linux rtw88 source
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git rtw88-stable
+          git -C rtw88-stable sparse-checkout set drivers/net/wireless/realtek/rtw88
 
       - name: Download Realtek firmware
         working-directory: Airport_RTW88

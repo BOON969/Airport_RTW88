@@ -297,6 +297,7 @@ struct wiphy {
     const void *wowlan;
     const void *sar_capa;
     u8    perm_addr[ETH_ALEN];
+    char  fw_version[32]; /* Linux ETHTOOL_FWVERS_LEN */
     u32   regulatory_flags;
     void (*reg_notifier)(struct wiphy *wiphy, struct regulatory_request *request);
     /* ext features bitmap — one bit per enum nl80211_ext_feature_index */

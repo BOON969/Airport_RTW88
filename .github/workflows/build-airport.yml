@@ -28,7 +28,7 @@ jobs:
       - name: Clone Linux rtw88 source
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/torvalds/linux.git rtw88-stable
-          git -C rtw88-stable sparse-checkout set drivers/net/wireless/realtek/rtw88 include include/uapi
+          git -C rtw88-stable sparse-checkout set drivers/net/wireless/realtek/rtw88 include include/uapi arch/x86/include arch/x86/include/uapi
 
       - name: Download Realtek firmware
         working-directory: Airport_RTW88

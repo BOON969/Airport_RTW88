@@ -79,6 +79,7 @@ DRIVER_CFLAGS := \
     -I$(PROJ_ROOT)/../rtw88-stable/include/uapi \
     -DRTW88_MACOS=1 \
     -D__KERNEL__ \
+    -DCOMPILE_OFFSETS \
     -DCONFIG_RTW88_PCI=1 \
     -DCONFIG_RTW88_8822B=1 \
     -DCONFIG_RTW88_8822BE=1 \

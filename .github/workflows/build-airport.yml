@@ -3,7 +3,7 @@ name: Build AirPort_RTW88 (macOS)
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, "fix/**" ]
     paths:
       - 'Makefile'
       - 'src/**'

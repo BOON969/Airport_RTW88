@@ -73,6 +73,8 @@ DRIVER_CFLAGS := \
     $(COMPAT_FLAGS) \
     -include $(COMPAT_DIR)/rtw88_compat.h \
     -I$(LINUX_SRC) \
+    -I$(PROJ_ROOT)/../rtw88-stable/arch/x86/include \
+    -I$(PROJ_ROOT)/../rtw88-stable/arch/x86/include/uapi \
     -I$(PROJ_ROOT)/../rtw88-stable/include \
     -I$(PROJ_ROOT)/../rtw88-stable/include/uapi \
     -DRTW88_MACOS=1 \
